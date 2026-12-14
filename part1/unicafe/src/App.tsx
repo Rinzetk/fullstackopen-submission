@@ -6,6 +6,26 @@ const Button = ({ onClick, text }: { onClick: () => void; text: string }) => (
   </button>
 )
 
+const Statistics = ({ good, neutral, bad }: { good: number; neutral: number; bad: number }) => {
+  const all = good + neutral + bad
+  const average = (good - bad) / all
+  const positive = (good / all) * 100
+
+  return (
+    <section>
+      <h2>statistics</h2>
+      <p>
+        good: {good}<br/>
+        neutral: {neutral}<br/>
+        bad: {bad}<br/>
+        all: {good + neutral + bad}<br/>
+        average: {average}<br/>
+        positive: {positive}%
+      </p>
+    </section>
+  )
+}
+
 const App = () => {
   const [good, setGood] = useState(0)
   const [neutral, setNeutral] = useState(0)
@@ -19,17 +39,7 @@ const App = () => {
       <Button onClick={() => setNeutral(neutral + 1)} text="neutral" />
       <Button onClick={() => setBad(bad + 1)} text="bad" />
     </section>
-    <section>
-      <h2>statistics</h2>
-      <p>
-        good: {good}<br/>
-        neutral: {neutral}<br/>
-        bad: {bad}<br/>
-        all: {good + neutral + bad}<br/>
-        average: {(good - bad) / (good + neutral + bad)}<br/>
-        positive: {good / (good + neutral + bad) * 100}%
-      </p>
-    </section>
+    <Statistics good={good} neutral={neutral} bad={bad} />
     </>
   )
 }
