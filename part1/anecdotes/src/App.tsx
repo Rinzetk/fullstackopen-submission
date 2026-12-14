@@ -10,7 +10,7 @@ const MostVoted = ({ voteCount, anecdotes }: { voteCount: number[]; anecdotes: s
   const maxVotes = Math.max(...voteCount)
   const mostVotedIndex = voteCount.indexOf(maxVotes)
 
-  if(maxVotes === 0) {
+  if (maxVotes === 0) {
     return (
       <div>
         <h2>Anecdote with most votes</h2>
@@ -41,7 +41,7 @@ const App = () => {
   ]
 
   const [selected, setSelected] = useState(0)
-  const votes = Array(anecdotes.length).fill(0);
+  const votes = Array(anecdotes.length).fill(0) as number[]
   const [voteCount, setVoteCount] = useState(votes)
 
   const handleVote = (selected: number) => {
