@@ -6,6 +6,12 @@ const Button = ({ onClick, text }: { onClick: () => void; text: string }) => (
   </button>
 )
 
+const StatisticsLine = ({ text, value }: { text: string; value: number }) => (
+  <p>
+    {text}: {value}
+  </p>
+)
+
 const Statistics = ({ good, neutral, bad }: { good: number; neutral: number; bad: number }) => {
   const all = good + neutral + bad
   const average = (good - bad) / all || 0
@@ -18,14 +24,12 @@ const Statistics = ({ good, neutral, bad }: { good: number; neutral: number; bad
   return (
     <section>
       <h2>statistics</h2>
-      <p>
-        good: {good}<br/>
-        neutral: {neutral}<br/>
-        bad: {bad}<br/>
-        all: {all}<br/>
-        average: {average}<br/>
-        positive: {positive}%
-      </p>
+      <StatisticsLine text="good" value={good} />
+      <StatisticsLine text="neutral" value={neutral} />
+      <StatisticsLine text="bad" value={bad} />
+      <StatisticsLine text="all" value={all} />
+      <StatisticsLine text="average" value={average} />
+      <StatisticsLine text="positive" value={positive} />
     </section>
   )
 }
