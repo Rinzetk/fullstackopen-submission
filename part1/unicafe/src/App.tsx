@@ -8,8 +8,12 @@ const Button = ({ onClick, text }: { onClick: () => void; text: string }) => (
 
 const Statistics = ({ good, neutral, bad }: { good: number; neutral: number; bad: number }) => {
   const all = good + neutral + bad
-  const average = (good - bad) / all
-  const positive = (good / all) * 100
+  const average = (good - bad) / all || 0
+  const positive = (good / all) * 100 || 0
+
+  if (all === 0) {
+    return <p>No feedback given</p>
+  }
 
   return (
     <section>
@@ -18,7 +22,7 @@ const Statistics = ({ good, neutral, bad }: { good: number; neutral: number; bad
         good: {good}<br/>
         neutral: {neutral}<br/>
         bad: {bad}<br/>
-        all: {good + neutral + bad}<br/>
+        all: {all}<br/>
         average: {average}<br/>
         positive: {positive}%
       </p>
