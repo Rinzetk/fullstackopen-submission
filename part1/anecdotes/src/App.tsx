@@ -6,6 +6,19 @@ const Button = ({ onClick, text }: { onClick: () => void; text: string }) => (
   </button>
 )
 
+  const MostVoted = ({ voteCount, anecdotes }: { voteCount: number[]; anecdotes: string[] }) => {
+    const maxVotes = Math.max(...voteCount)
+    const mostVotedIndex = voteCount.indexOf(maxVotes)
+
+    return (
+      <div>
+        <h2>Anecdote with most votes</h2>
+        <p>{anecdotes[mostVotedIndex]}</p>
+        <p>has {maxVotes} votes</p>
+      </div>
+    )
+  }
+
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -36,6 +49,7 @@ const App = () => {
       <p>has {voteCount[selected]} votes</p>
       <Button onClick={() => handleVote(selected)} text="vote" />
       <Button onClick={() => setSelected(Math.floor(Math.random() * anecdotes.length))} text="next anecdote" />
+      <MostVoted voteCount={voteCount} anecdotes={anecdotes} />
     </div>
   )
 }
