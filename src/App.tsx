@@ -4,12 +4,30 @@ const Header = (props: { course: string }) => {
   )
 }
 
-const App = () => {
-  const course = 'Half Stack application development'
+const Part = (props: { part: string, exercises: number }) => {
+  return (
+    <p>
+      {props.part} {props.exercises}
+    </p>
+  )
+}
 
+const Content = () => {
   return (
     <div>
-      <Header course={course} />
+      <Part part="Fundamentals of React" exercises={10} />
+      <Part part="Using props to pass data" exercises={7} />
+      <Part part="State of a component" exercises={14} />
+    </div>
+  )
+}
+
+const App = () => {
+  return (
+    <div>
+      <Header course={'Half Stack application development'} />
+      <Content />
+      {/* <Total ... /> */}
     </div>
   )
 }
