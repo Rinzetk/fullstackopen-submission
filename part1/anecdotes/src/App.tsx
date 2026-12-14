@@ -6,18 +6,27 @@ const Button = ({ onClick, text }: { onClick: () => void; text: string }) => (
   </button>
 )
 
-  const MostVoted = ({ voteCount, anecdotes }: { voteCount: number[]; anecdotes: string[] }) => {
-    const maxVotes = Math.max(...voteCount)
-    const mostVotedIndex = voteCount.indexOf(maxVotes)
+const MostVoted = ({ voteCount, anecdotes }: { voteCount: number[]; anecdotes: string[] }) => {
+  const maxVotes = Math.max(...voteCount)
+  const mostVotedIndex = voteCount.indexOf(maxVotes)
 
+  if(maxVotes === 0) {
     return (
       <div>
         <h2>Anecdote with most votes</h2>
-        <p>{anecdotes[mostVotedIndex]}</p>
-        <p>has {maxVotes} votes</p>
+        <p>No votes yet</p>
       </div>
     )
   }
+
+  return (
+    <div>
+      <h2>Anecdote with most votes</h2>
+      <p>{anecdotes[mostVotedIndex]}</p>
+      <p>has {maxVotes} votes</p>
+    </div>
+  )
+}
 
 const App = () => {
   const anecdotes = [
@@ -32,7 +41,7 @@ const App = () => {
   ]
 
   const [selected, setSelected] = useState(0)
-  const votes = [0, 0, 0, 0, 0, 0, 0, 0]
+  const votes = Array(anecdotes.length).fill(0);
   const [voteCount, setVoteCount] = useState(votes)
 
   const handleVote = (selected: number) => {
