@@ -13,8 +13,13 @@ const update = (id: string, newObject: { name: string; number: string }) => {
   return axios.put(`${baseUrl}/${id}`, newObject)
 }
 
+const remove = (id: string) => {
+  return axios.delete(`${baseUrl}/${id}`)
+}
+
 export default { 
   getAll: getAll, 
   create: create, 
-  update: update
+  update: update,
+  remove: remove
 }

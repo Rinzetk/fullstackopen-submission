@@ -24,8 +24,8 @@ const App = () => {
     event.preventDefault()
 
     const personObject = {
-      name: newName,
-      number: newNumber
+      name: newName as string,
+      number: newNumber as string
     }
 
     if (persons.some(person => person.name === newName)) {
@@ -56,6 +56,18 @@ const App = () => {
     setFilterName(event.target.value)
   }
 
+  const deletePerson = (id: string, name: string) => {
+    if (!window.confirm(`Delete ${name}?`)) return
+    personsService
+        .remove(id)
+        .then(() => {
+            setPersons(persons.filter(person => person.id !== id))
+        })
+        .catch(error => {
+            console.error(`Error deleting ${name}:`, error)
+        })
+  }
+
   return (
     <div>
       <h1>Phonebook</h1>
@@ -63,7 +75,7 @@ const App = () => {
       <h2>Add a new person</h2>
       <PersonForm addPerson={addPerson} newName={newName} handleNameChange={handleNameChange} newNumber={newNumber} handleNumberChange={handleNumberChange} />
       <h2>Numbers</h2>
-      <Persons persons={filteredpersons} />
+      <Persons persons={filteredpersons} deletePerson={deletePerson} />
     </div>
   )
 }
