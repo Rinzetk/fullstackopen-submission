@@ -1,8 +1,4 @@
-type Person = {
-    id: number
-    name: string
-    number: string
-}
+import type { Person } from '../types/person'
 
 const Persons = ({ persons }: { persons: Person[] }) => {
     return (
