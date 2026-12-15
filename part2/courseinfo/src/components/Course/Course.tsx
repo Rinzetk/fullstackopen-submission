@@ -13,6 +13,7 @@ const Course = ({ course }: { course: {
             {course.parts.map(part => (
                 <p key={part.id}>{part.name} {part.exercises}</p>
             ))}
+            <p><strong>Total of {course.parts.reduce((sum, part) => sum + part.exercises, 0)} exercises</strong></p>
         </div>
     )
 }
