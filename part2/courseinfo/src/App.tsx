@@ -1,4 +1,4 @@
-import Course from './App/Course/Course'
+import Course from './components/Course/Course'
 
 const App = () => {
   const course = {
