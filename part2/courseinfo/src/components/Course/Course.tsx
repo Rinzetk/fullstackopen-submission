@@ -1,11 +1,13 @@
-const Course = ({ course }: { course: {
-    name: string,
-    parts: {
+const Course = ({ course }: { 
+    course: {
         name: string,
-        exercises: number,
-        id: number
-    }[]
-} }) => {
+        parts: {
+            name: string,
+            exercises: number,
+            id: number
+        }[]
+    }
+}) => {
     const total = course.parts.reduce((sum, part) => sum + part.exercises, 0);
     return (
         <div>
