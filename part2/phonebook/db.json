@@ -21,9 +21,15 @@
       "id": "4"
     },
     {
-      "name": "sadasd",
-      "number": "dasdsa",
-      "id": "tVaJNyBvNWM"
+      "name": "Person 5",
+      "number": "012-3456789",
+      "id": "p-lwCcTJztI"
+    },
+    {
+      "name": "Person 6",
+      "number": "090-12345678",
+      "id": "kaJV1FkaVAA"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

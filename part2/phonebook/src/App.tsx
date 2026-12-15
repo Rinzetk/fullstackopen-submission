@@ -3,14 +3,14 @@ import type { Person } from './types/person'
 import Filter from './components/Filter'
 import PersonForm from './components/PersonForm'
 import Persons from './components/Persons'
-import axios from 'axios'
+import personsService from './services/persons'
 
 const App = () => {
   const [persons, setPersons] = useState<Person[]>([])
   const personsData = () => {
-    axios
-      .get('http://localhost:3001/persons')
-      .then(response => {
+    personsService
+      .getAll()
+      .then(response  => {
         setPersons(response.data)
       })
   }
@@ -33,12 +33,11 @@ const App = () => {
       return
     }
 
-    axios
-      .post('http://localhost:3001/persons', personObject)
+    personsService
+      .create(personObject)
       .then(response => {
         setPersons(persons.concat(response.data))
-        console.log('Person added successfully:', response.data)
-    })
+      })
 
     setNewName('')
     setNewNumber('')
