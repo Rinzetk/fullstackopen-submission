@@ -22,16 +22,24 @@ const App = () => {
 
   const addPerson = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
+
     const personObject = {
-      name: newName as string,
-      number: newNumber as string,
-      id: persons.length + 1
+      name: newName,
+      number: newNumber
     }
+
     if (persons.some(person => person.name === newName)) {
       alert(`${newName} is already added to phonebook`)
       return
     }
-    setPersons(persons.concat(personObject))
+
+    axios
+      .post('http://localhost:3001/persons', personObject)
+      .then(response => {
+        setPersons(persons.concat(response.data))
+        console.log('Person added successfully:', response.data)
+    })
+
     setNewName('')
     setNewNumber('')
   }

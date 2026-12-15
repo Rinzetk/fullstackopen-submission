@@ -1,5 +1,5 @@
 export type Person = {
-  id: number
+  id: string | number
   name: string
   number: string
 }
