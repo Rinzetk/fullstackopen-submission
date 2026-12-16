@@ -26,58 +26,61 @@ let persons = [
     }
 ]
 
-app.get('/', (request, response) => {
-  response.send('<h1>Hello World!</h1>')
+app.get('/info', (request, response) => {
+  const phoneBookTotal = persons.length;
+  var content = `<p>Phonebook has info for ${phoneBookTotal} people</p>`;
+  content += `<p> ${new Date} </p>`;
+  response.send(content)
 })
 
 app.get('/api/persons', (request, response) => {
   response.json(persons)
 })
 
-app.get('/api/persons/:id', (request, response) => {
-  const id = request.params.id
-  const note = persons.find(note => note.id === id)
-  if (note) {
-    response.json(note)
-  } else {
-    response.statusMessage = "Current ID not found";
-    response.status(404).end()
-  }
-})
+// app.get('/api/persons/:id', (request, response) => {
+//   const id = request.params.id
+//   const note = persons.find(note => note.id === id)
+//   if (note) {
+//     response.json(note)
+//   } else {
+//     response.statusMessage = "Current ID not found";
+//     response.status(404).end()
+//   }
+// })
 
-const generateId = () => {
-  const maxId = persons.length > 0
-    ? Math.max(...persons.map(n => Number(n.id)))
-    : 0
-  return String(maxId + 1)
-}
+// const generateId = () => {
+//   const maxId = persons.length > 0
+//     ? Math.max(...persons.map(n => Number(n.id)))
+//     : 0
+//   return String(maxId + 1)
+// }
 
-app.post('/api/persons', (request, response) => {
-  const body = request.body
+// app.post('/api/persons', (request, response) => {
+//   const body = request.body
 
-  if (!body.content) {
-    return response.status(400).json({ 
-      error: 'content missing' 
-    })
-  }
+//   if (!body.content) {
+//     return response.status(400).json({ 
+//       error: 'content missing' 
+//     })
+//   }
 
-  const note = {
-    content: body.content,
-    important: body.important || false,
-    id: generateId(),
-  }
+//   const person = {
+//     name: body.name,
+//     number: body.number,
+//     id: generateId(),
+//   }
 
-  persons = persons.concat(note)
+//   persons = persons.concat(person)
 
-  response.json(note)
-})
+//   response.json(person)
+// })
 
-app.delete('/api/persons/:id', (request, response) => {
-  const id = request.params.id
-  persons = persons.filter(note => note.id !== id)
+// app.delete('/api/persons/:id', (request, response) => {
+//   const id = request.params.id
+//   persons = persons.filter(person => person.id !== id)
 
-  response.status(204).end()
-})
+//   response.status(204).end()
+// })
 
 const PORT = 3001
 app.listen(PORT, () => {
