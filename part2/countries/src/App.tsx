@@ -9,8 +9,8 @@ function App() {
   const [ searchTerm, setSearchTerm] = useState('')
   const fetchCountries = () => {
     countriesService.getAll()
-      .then(response => {
-        setCountries(response.data)
+      .then(data => {
+        setCountries(data)
       })
       .catch(error => {
       console.error('Error fetching countries:', error)

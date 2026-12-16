@@ -10,8 +10,8 @@ const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
   useEffect(() => {
     const fetchWeatherData = () => {
       weatherService.getWeatherForPlace(place)
-        .then(response => {
-          setWeatherData(response.data);
+        .then(data => {
+          setWeatherData(data);
         })
         .catch(error => {
           console.error('Error fetching weather data:', error);

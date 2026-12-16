@@ -4,7 +4,8 @@ const baseUrl = 'https://api.openweathermap.org/data/2.5/weather?q=${capital}&ap
 const apiKey = import.meta.env.VITE_OPEN_WEATHER_API_KEY
 
 const getWeatherForPlace = (capital: string) => {
-  return axios.get(baseUrl.replace('${capital}', capital).replace('${apiKey}', apiKey))
+  const request = axios.get(baseUrl.replace('${capital}', capital).replace('${apiKey}', apiKey))
+  return request.then(response => response.data)
 }
 
 export default { 
