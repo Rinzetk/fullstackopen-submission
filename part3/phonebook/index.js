@@ -67,7 +67,14 @@ app.post('/api/persons', (request, response) => {
 
   if (!body.name || !body.number) {
     return response.status(400).json({ 
-      error: 'content missing' 
+      error: 'The name or number is missing'
+    })
+  }
+
+  const userExists = persons.some(person => person.name.toLowerCase() === body.name.toLowerCase());
+  if(userExists) {
+    return response.status(400).json({ 
+      error: 'Name must be unique'
     })
   }
 
