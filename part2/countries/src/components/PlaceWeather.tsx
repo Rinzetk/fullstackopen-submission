@@ -8,7 +8,7 @@ const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
   console.log(place)
 
   useEffect(() => {
-    const fetchWeatherData = async () => {
+    const fetchWeatherData = () => {
       weatherService.getWeatherForPlace(place)
         .then(response => {
           setWeatherData(response.data);
@@ -21,7 +21,7 @@ const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
   }, [place]);
 
   if (!weatherData) {
-    return <p>Loading weather data...</p>;
+    return <p>No weather data available</p>;
   }
 
   return (
