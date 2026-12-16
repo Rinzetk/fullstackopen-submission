@@ -18,7 +18,6 @@ const App = () => {
     setTimeout(() => {
       setNotificationMessage('')
       setNotificationType('hide')
-      console.log('Notification cleared')
     }, 5000)
   }
 

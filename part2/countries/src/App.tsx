@@ -31,10 +31,6 @@ function App() {
     const filtered = countries.filter((country: { name: { common: string } }) =>
       country.name.common.toLowerCase().includes(searchQuery.toLowerCase())
     )
-    if (filtered.length > 10) {
-      console.log('Too many matches, :', filtered[0])
-      return
-    }
     setFilteredCountries(filtered)
   }
 

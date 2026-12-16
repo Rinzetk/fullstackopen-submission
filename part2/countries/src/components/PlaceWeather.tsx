@@ -23,7 +23,6 @@ const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
   }
 
   return (
-    console.log('Weather data:', weatherData),
     <div>
       <h2>Weather in {place}</h2>
       <p>Temperature: {weatherData.main.temp} °C</p>
