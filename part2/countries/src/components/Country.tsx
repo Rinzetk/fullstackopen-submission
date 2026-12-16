@@ -1,0 +1,45 @@
+const countryList = ({ countries }: {
+  countries: {
+    name: { common: string }
+    capital: string
+    area: number
+    languages: { [key: string]: string }
+    flags: { png: string }
+    cca3: string
+  }[]
+}) => {
+  if (countries.length === 0) {
+    return <p>No countries found.</p>
+  } else if (countries.length > 10) {
+    return <p>Too many matches, specify another filter.</p>
+  } else if (countries.length === 1) {
+    const country = countries[0]
+    return (
+      <div>
+        <h1>{country.name.common}</h1>
+        <p>Capital: {country.capital}<br/>
+        Area: {country.area} km²<br/>
+        </p>
+        <h2>Languages:</h2>
+        <ul>
+          {Object.values(country.languages).map((language) => (
+            <li key={language}>{language}</li>
+          ))}
+        </ul>
+        <img src={country.flags.png} alt={`Flag of ${country.name.common}`} />
+      </div>
+    )
+  } else {
+    return (
+      <ul>
+        {countries.map((country) => (
+          <li key={country.cca3}>
+            {country.name.common}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+}
+
+export default countryList
