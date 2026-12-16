@@ -1,6 +1,6 @@
 import axios from 'axios'
 import type { Person } from '../types/person'
-const baseUrl = 'http://localhost:3001/api/persons'
+const baseUrl = '/api/persons'
 
 const getAll = () => {
   const request = axios.get<Person[]>(baseUrl)
