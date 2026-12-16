@@ -37,15 +37,22 @@ app.get('/api/persons', (request, response) => {
   response.json(persons)
 })
 
-// app.get('/api/persons/:id', (request, response) => {
+app.get('/api/persons/:id', (request, response) => {
+  const id = request.params.id
+  const person = persons.find(person => person.id === id)
+  if (person) {
+    response.json(person)
+  } else {
+    response.statusMessage = "Current ID not found";
+    response.status(404).end()
+  }
+})
+
+// app.delete('/api/persons/:id', (request, response) => {
 //   const id = request.params.id
-//   const note = persons.find(note => note.id === id)
-//   if (note) {
-//     response.json(note)
-//   } else {
-//     response.statusMessage = "Current ID not found";
-//     response.status(404).end()
-//   }
+//   persons = persons.filter(person => person.id !== id)
+
+//   response.status(204).end()
 // })
 
 // const generateId = () => {
@@ -75,12 +82,7 @@ app.get('/api/persons', (request, response) => {
 //   response.json(person)
 // })
 
-// app.delete('/api/persons/:id', (request, response) => {
-//   const id = request.params.id
-//   persons = persons.filter(person => person.id !== id)
 
-//   response.status(204).end()
-// })
 
 const PORT = 3001
 app.listen(PORT, () => {
