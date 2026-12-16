@@ -1,4 +1,5 @@
 import ShowCountryButton from './ShowCountryButton';
+import PlaceWeather from './PlaceWeather';
 
 const countryList = ({ countries, showCountry }: {
   countries: {
@@ -30,6 +31,7 @@ const countryList = ({ countries, showCountry }: {
           ))}
         </ul>
         <img src={country.flags.png} alt={`Flag of ${country.name.common}`} />
+        <PlaceWeather place={country.capital[0]} />
       </div>
     )
   } else {

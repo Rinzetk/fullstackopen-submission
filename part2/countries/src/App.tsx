@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import countriesService from './services/countries'
 import CountryList from './components/Country'
 
+
 function App() {
   const [ countries, setCountries] = useState([])
   const [ filteredCountries, setFilteredCountries] = useState([])
