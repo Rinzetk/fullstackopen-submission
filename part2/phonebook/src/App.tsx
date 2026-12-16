@@ -24,8 +24,8 @@ const App = () => {
   const personsData = () => {
     personsService
       .getAll()
-      .then(response  => {
-        setPersons(response.data)
+      .then(data  => {
+        setPersons(data)
       }).catch(error => {
         console.error('Error fetching persons:', error)
         setNotificationMessage('Error fetching persons')
@@ -48,8 +48,8 @@ const App = () => {
       if (!window.confirm(`${newName} is already in the phonebook. Replace the old number?`)) return
       personsService
         .update(persons.find(person => person.name === newName)?.id as string, personObject)
-        .then(response => {
-          setPersons(persons.map(person => person.name === newName ? response.data : person))
+        .then(data => {
+          setPersons(persons.map(person => person.name === newName ? data : person))
           setNotificationMessage(`Updated ${newName}`)
           setNotificationType('success')
         })
@@ -64,8 +64,8 @@ const App = () => {
     } else {
       personsService
         .create(personObject)
-        .then(response => {
-          setPersons(persons.concat(response.data))
+        .then(data => {
+          setPersons(persons.concat(data))
           setNotificationMessage(`Added ${newName}`)
           setNotificationType('success')
         }).catch(error => {

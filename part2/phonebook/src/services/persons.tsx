@@ -1,16 +1,20 @@
 import axios from 'axios'
+import type { Person } from '../types/person'
 const baseUrl = 'http://localhost:3001/persons'
 
 const getAll = () => {
-  return axios.get(baseUrl)
+  const request = axios.get<Person[]>(baseUrl)
+  return request.then(response => response.data)
 }
 
 const create = (newObject: { name: string; number: string }) => {
-  return axios.post(baseUrl, newObject)
+  const request = axios.post<Person>(baseUrl, newObject)
+  return request.then(response => response.data)
 }
 
 const update = (id: string, newObject: { name: string; number: string }) => {
-  return axios.put(`${baseUrl}/${id}`, newObject)
+  const request = axios.put<Person>(`${baseUrl}/${id}`, newObject)
+  return request.then(response => response.data)
 }
 
 const remove = (id: string) => {
