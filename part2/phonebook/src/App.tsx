@@ -57,6 +57,7 @@ const App = () => {
           console.error(`Error updating ${newName}:`, error)
           setNotificationMessage(`Error updating ${newName}`)
           setNotificationType('error')
+          setPersons(persons.filter(p => p.name !== newName))
         }).finally(() => {
           emptyNotification()
         })
@@ -106,6 +107,7 @@ const App = () => {
             console.error(`Error deleting ${name}:`, error)
             setNotificationMessage(`Information of ${name} has already been removed from server`)
             setNotificationType('error')
+            setPersons(persons.filter(p => p.name !== name))
         }).finally(() => {
           emptyNotification()
         })
