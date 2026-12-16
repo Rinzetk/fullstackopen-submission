@@ -1,4 +1,6 @@
-const countryList = ({ countries }: {
+import ShowCountryButton from './ShowCountryButton';
+
+const countryList = ({ countries, showCountry }: {
   countries: {
     name: { common: string }
     capital: string
@@ -7,6 +9,7 @@ const countryList = ({ countries }: {
     flags: { png: string }
     cca3: string
   }[]
+  showCountry: (countryName: string) => void
 }) => {
   if (countries.length === 0) {
     return <p>No countries found.</p>
@@ -34,7 +37,7 @@ const countryList = ({ countries }: {
       <ul>
         {countries.map((country) => (
           <li key={country.cca3}>
-            {country.name.common}
+            {country.name.common} <ShowCountryButton country={country.name.common} showCountry={showCountry} />
           </li>
         ))}
       </ul>

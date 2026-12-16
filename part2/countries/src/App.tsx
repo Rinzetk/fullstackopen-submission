@@ -9,7 +9,6 @@ function App() {
   const fetchCountries = () => {
     countriesService.getAll()
       .then(response => {
-        console.log('Countries fetched:', response.data)
         setCountries(response.data)
       })
       .catch(error => {
@@ -38,12 +37,19 @@ function App() {
     setFilteredCountries(filtered)
   }
 
+  const showCountry = (countryName: string) => {
+    const country = countries.find((c: { name: { common: string } }) => c.name.common === countryName)
+    if (country) {
+      setFilteredCountries([country])
+    }
+  }
+
   return (
     <div>
       <label htmlFor="countries">
         find countries <input value={searchTerm} onChange={findCountry} id="countries" />
       </label>
-      <CountryList countries={filteredCountries} />
+      <CountryList countries={filteredCountries} showCountry={showCountry} />
     </div>
   )
 }
