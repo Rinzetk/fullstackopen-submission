@@ -5,6 +5,8 @@ import weatherService from '../services/weather';
 const CountryWeather = ({ place }: {place: string }) => {
 const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
 
+  console.log(place)
+
   useEffect(() => {
     const fetchWeatherData = async () => {
       weatherService.getWeatherForPlace(place)

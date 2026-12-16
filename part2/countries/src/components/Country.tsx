@@ -24,14 +24,20 @@ const countryList = ({ countries, showCountry }: {
         <p>Capital: {country.capital}<br/>
         Area: {country.area} km²<br/>
         </p>
-        <h2>Languages:</h2>
-        <ul>
-          {Object.values(country.languages).map((language) => (
-            <li key={language}>{language}</li>
-          ))}
-        </ul>
+        {country.languages && (
+          <>
+            <h2>Languages:</h2>
+            <ul>
+              {Object.values(country.languages).map((language) => (
+                <li key={language}>{language}</li>
+              ))}
+            </ul>
+          </>
+        )}
         <img src={country.flags.png} alt={`Flag of ${country.name.common}`} />
-        <PlaceWeather place={country.capital[0]} />
+        {country.capital?.[0] && (
+          <PlaceWeather place={country.capital?.[0]} />
+        )}
       </div>
     )
   } else {
