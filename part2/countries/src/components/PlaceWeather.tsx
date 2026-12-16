@@ -7,7 +7,7 @@ const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
 
   useEffect(() => {
     const fetchWeatherData = async () => {
-      weatherService.getAll(place)
+      weatherService.getWeatherForPlace(place)
         .then(response => {
           setWeatherData(response.data);
         })
