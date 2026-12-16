@@ -21,8 +21,13 @@ const countryList = ({ countries, showCountry }: {
     return (
       <div>
         <h1>{country.name.common}</h1>
-        <p>Capital: {country.capital}<br/>
-        Area: {country.area} km²<br/>
+        <p>
+          {country.capital?.[0] && (
+            <>
+              Capital: {country.capital?.[0]}<br/>
+            </>
+          )}
+          Area: {country.area} km²<br/>
         </p>
         {country.languages && (
           <>
