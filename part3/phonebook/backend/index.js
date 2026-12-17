@@ -12,49 +12,53 @@ app.use(morgan(':method :url :status :res[content-length] - :response-time ms :b
 
 let persons = [];
 
-// app.get('/info', (request, response) => {
-//   const phoneBookTotal = persons.length;
-//   var content = `<p>Phonebook has info for ${phoneBookTotal} people</p>`;
-//   content += `<p> ${new Date} </p>`;
-//   response.send(content)
-// })
+app.get('/info', (request, response, next) => {
+    Person.find({}).then(result => {
+      persons = result;
+      var content = `<p>Phonebook has info for ${persons.length} people</p>`;
+      content += `<p> ${new Date} </p>`;
+      response.send(content)
+  }).catch(error => next(error))
+  .finally(() => {
+      // mongoose.connection.close()
+  })
 
-app.get('/api/persons', (request, response) => {
+})
+
+app.get('/api/persons', (request, response, next) => {
   Person.find({}).then(result => {
       persons = result;
-      console.log(persons)
-      persons.forEach(person => {
-          console.log(person.name, person.number)
-      })
       response.send(result).status(200).end()
-  }).catch(e => {
-    console.error(e)
-    response.status(400).json(e).end()
-  }).finally(() => {
+  }).catch(error => next(error))
+  .finally(() => {
       // mongoose.connection.close()
   })
 })
 
-app.get('/api/persons/:id', (request, response) => {
-    Person.findById(request.params.id).then(person => {
-      response.json(person)
-    }).catch(e => {
-      response.statusMessage = "Current ID not found";
-      response.status(404).end()
-    }).finally(() => {
+app.get('/api/persons/:id', (request, response, next) => {
+    Person.findById(request.params.id)
+    .then(person => {
+      if (person) {
+        response.status(200).json(person)
+      } else {
+        response.status(404).end()
+      }
+    }).catch(error => next(error))
+    .finally(() => {
       // mongoose.connection.close()
   })
 })
 
-// app.delete('/api/persons/:id', (request, response) => {
-//   const id = request.params.id
-//   persons = persons.filter(person => person.id !== id)
-//   response.status(204).end()
-// })
+app.delete('/api/persons/:id', (request, response, next) => {
+  Person.findByIdAndDelete(request.params.id)
+    .then(result => {
+      response.status(204).end()
+    })
+    .catch(error => next(error))
+})
 
-app.post('/api/persons', (request, response) => {
+app.post('/api/persons', (request, response, next) => {
   const body = request.body
-
   if (!body.name || !body.number) {
     return response.status(400).json({ 
       error: 'The name or number is missing'
@@ -76,13 +80,31 @@ app.post('/api/persons', (request, response) => {
   person.save().then(savePerson => {
       console.log(`added ${body.name} number ${body.number} to phonebook`)
       response.json(savePerson).status(200).end()
-  }).catch(e => {
-      response.status(400).json(e).end()  
-  }).finally(() => {
+  }).catch(error => next(error))
+  .finally(() => {
       // mongoose.connection.close()
   })
 
   persons = persons.concat(person)
+})
+
+app.put('/api/persons/:id', (request, response, next) => {
+  const { name, number } = request.body
+
+  Person.findById(request.params.id)
+    .then(person => {
+      if (!person) {
+        return response.status(404).end()
+      }
+
+      person.name = name
+      person.number = number
+
+      return person.save().then((updatedPerson) => {
+        response.json(updatedPerson)
+      })
+    })
+    .catch(error => next(error))
 })
 
 const unknownEndpoint = (request, response) => {
@@ -90,6 +112,18 @@ const unknownEndpoint = (request, response) => {
 }
 
 app.use(unknownEndpoint)
+
+const errorHandler = (error, request, response, next) => {
+  console.error(error.message)
+
+  if (error.name === 'CastError') {
+    return response.status(400).send({ error: 'malformatted id' })
+  }
+
+  next(error)
+}
+
+app.use(errorHandler)
 
 const PORT = process.env.PORT || 3001
 app.listen(PORT, () => {
