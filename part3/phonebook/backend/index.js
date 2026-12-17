@@ -10,32 +10,32 @@ app.use(express.json())
 app.use(express.static('dist'))
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :body'))
 
-let persons = [];
+let persons = []
 
 app.get('/info', (request, response, next) => {
-    Person.countDocuments({}).then(result => {
-      var content = `<p>Phonebook has info for ${result} people</p>`;
-      content += `<p> ${new Date} </p>`;
-      response.send(content)
+  Person.countDocuments({}).then(result => {
+    var content = `<p>Phonebook has info for ${result} people</p>`
+    content += `<p> ${new Date} </p>`
+    response.send(content)
   }).catch(error => next(error))
-  .finally(() => {
-      // mongoose.connection.close()
-  })
+    .finally(() => {
+    // mongoose.connection.close()
+    })
 
 })
 
 app.get('/api/persons', (request, response, next) => {
   Person.find({}).then(result => {
-      persons = result;
-      response.send(result).status(200).end()
+    persons = result
+    response.send(result).status(200).end()
   }).catch(error => next(error))
-  .finally(() => {
-      // mongoose.connection.close()
-  })
+    .finally(() => {
+    // mongoose.connection.close()
+    })
 })
 
 app.get('/api/persons/:id', (request, response, next) => {
-    Person.findById(request.params.id)
+  Person.findById(request.params.id)
     .then(person => {
       if (person) {
         response.status(200).json(person)
@@ -45,13 +45,13 @@ app.get('/api/persons/:id', (request, response, next) => {
     }).catch(error => next(error))
     .finally(() => {
       // mongoose.connection.close()
-  })
+    })
 })
 
 app.delete('/api/persons/:id', (request, response, next) => {
   Person.findByIdAndDelete(request.params.id)
     .then(result => {
-      response.status(204).end()
+      response.status(204).json(result).end()
     })
     .catch(error => next(error))
 })
@@ -59,9 +59,9 @@ app.delete('/api/persons/:id', (request, response, next) => {
 app.post('/api/persons', (request, response, next) => {
   const body = request.body
 
-  const userExists = persons.some(person => person.name.toLowerCase() === body.name.toLowerCase());
+  const userExists = persons.some(person => person.name.toLowerCase() === body.name.toLowerCase())
   if(userExists) {
-    return response.status(400).json({ 
+    return response.status(400).json({
       error: 'Name must be unique'
     })
   }
@@ -72,13 +72,13 @@ app.post('/api/persons', (request, response, next) => {
   })
 
   person.save().then(savePerson => {
-      console.log(`added ${body.name} number ${body.number} to phonebook`)
-      response.json(savePerson).status(200).end()
-      persons = persons.concat(person)
+    console.log(`added ${body.name} number ${body.number} to phonebook`)
+    response.json(savePerson).status(200).end()
+    persons = persons.concat(person)
   }).catch(error => next(error))
-  .finally(() => {
-      // mongoose.connection.close()
-  })
+    .finally(() => {
+    // mongoose.connection.close()
+    })
 })
 
 app.put('/api/persons/:id', (request, response, next) => {
@@ -112,7 +112,7 @@ const errorHandler = (error, request, response, next) => {
   if (error.name === 'CastError') {
     return response.status(400).send({ error: 'malformatted id' })
   } else if (error.name === 'ValidationError') {
-    return response.status(400).json({ error: error.message })  
+    return response.status(400).json({ error: error.message })
   }
 
   next(error)

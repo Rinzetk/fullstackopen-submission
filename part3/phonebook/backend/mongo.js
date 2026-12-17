@@ -25,16 +25,17 @@ const person = new Person({
 })
 
 if(process.argv[2] && process.argv[3]) {
-    person.save().then(result => {
-        console.log(`added ${process.argv[2]} number ${process.argv[3]} to phonebook`)
-        mongoose.connection.close()
-    })
+  person.save().then(result => {
+    console.log(`added ${process.argv[2]} number ${process.argv[3]} to phonebook`)
+    console.log(result)
+    mongoose.connection.close()
+  })
 } else {
-    Person.find({}).then(result => {
-        console.log('Phonebook:')
-        result.forEach(person => {
-            console.log(person.name, person.number)
-        })
-        mongoose.connection.close()
+  Person.find({}).then(result => {
+    console.log('Phonebook:')
+    result.forEach(person => {
+      console.log(person.name, person.number)
     })
+    mongoose.connection.close()
+  })
 }
