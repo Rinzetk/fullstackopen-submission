@@ -1,6 +1,6 @@
 const express = require('express')
 const morgan = require('morgan')
-const mongoose = require('mongoose')
+// const mongoose = require('mongoose')
 const app = express()
 const Person = require('./models/person')
 
@@ -29,13 +29,13 @@ app.get('/api/persons', (request, response) => {
       response.send(result).status(200).end()
   }).catch(e => {
     console.error(e)
-    response.send(e).status(400).end()
+    response.status(400).json(e).end()
   }).finally(() => {
       // mongoose.connection.close()
   })
 })
 
-app.get('/api/persons/:id', (request, response) => {1
+app.get('/api/persons/:id', (request, response) => {
     Person.findById(request.params.id).then(person => {
       response.json(person)
     }).catch(e => {
@@ -77,7 +77,7 @@ app.post('/api/persons', (request, response) => {
       console.log(`added ${body.name} number ${body.number} to phonebook`)
       response.json(savePerson).status(200).end()
   }).catch(e => {
-      response.send(e).status(400).end()  
+      response.status(400).json(e).end()  
   }).finally(() => {
       // mongoose.connection.close()
   })
