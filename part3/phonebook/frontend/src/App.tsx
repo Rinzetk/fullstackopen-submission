@@ -54,10 +54,9 @@ const App = () => {
           setNotificationType('success')
         })
         .catch(error => {
-          console.error(`Error updating ${newName}:`, error)
-          setNotificationMessage(`Error updating ${newName}`)
+          console.error(error.response.data.error)
+          setNotificationMessage(error.response.data.error)
           setNotificationType('error')
-          setPersons(persons.filter(p => p.name !== newName))
         }).finally(() => {
           emptyNotification()
         })
@@ -69,8 +68,8 @@ const App = () => {
           setNotificationMessage(`Added ${newName}`)
           setNotificationType('success')
         }).catch(error => {
-          console.error(`Error adding ${newName}:`, error)
-          setNotificationMessage(`Error adding ${newName}`)
+          console.error(error.response.data.error)
+          setNotificationMessage(error.response.data.error)
           setNotificationType('error')
         }).finally(() => {
           emptyNotification()

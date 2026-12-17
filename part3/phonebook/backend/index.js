@@ -13,9 +13,8 @@ app.use(morgan(':method :url :status :res[content-length] - :response-time ms :b
 let persons = [];
 
 app.get('/info', (request, response, next) => {
-    Person.find({}).then(result => {
-      persons = result;
-      var content = `<p>Phonebook has info for ${persons.length} people</p>`;
+    Person.countDocuments({}).then(result => {
+      var content = `<p>Phonebook has info for ${result} people</p>`;
       content += `<p> ${new Date} </p>`;
       response.send(content)
   }).catch(error => next(error))
@@ -75,12 +74,11 @@ app.post('/api/persons', (request, response, next) => {
   person.save().then(savePerson => {
       console.log(`added ${body.name} number ${body.number} to phonebook`)
       response.json(savePerson).status(200).end()
+      persons = persons.concat(person)
   }).catch(error => next(error))
   .finally(() => {
       // mongoose.connection.close()
   })
-
-  persons = persons.concat(person)
 })
 
 app.put('/api/persons/:id', (request, response, next) => {
