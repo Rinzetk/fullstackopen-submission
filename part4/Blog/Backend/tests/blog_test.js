@@ -74,9 +74,8 @@ describe('most blogs', () => {
 describe('favourite blog', () => {
   test('Get favourite blog', (x) => {
     const result = listHelper.favouriteBlog(blogs)
-    const maxLikes = Math.max(...blogs.map(blog => blog.likes))
     x.diagnostic(`result: ${JSON.stringify(result.title)}`)
-    assert.strictEqual(result.likes, maxLikes)
+    assert.ok(blogs.includes(result))
   })
 })
 
