@@ -1,9 +1,5 @@
 const _ = require('lodash')
 
-const dummy = (blogs) => {
-  return 1
-}
-
 const totalLikes = (blogs) => {
   return blogs.reduce((sum, blog) => {
     return sum + blog.likes
@@ -20,9 +16,18 @@ const mostBlogsByAuthor = (blogs) => {
   return { author, blogs: count }
 }
 
+const mostLikesByAuthor = (blogs) => {
+  const groups = _.groupBy(blogs, 'author')
+  const likesByAuthor = _.map(groups, (authorBlogs, author) => ({
+    author: author,
+    likes: _.sumBy(authorBlogs, 'likes')
+  }))
+  return _.maxBy(likesByAuthor, 'likes')
+}
+
 module.exports = {
-  dummy,
   totalLikes,
   favouriteBlog,
-  mostBlogsByAuthor
+  mostBlogsByAuthor,
+  mostLikesByAuthor
 }

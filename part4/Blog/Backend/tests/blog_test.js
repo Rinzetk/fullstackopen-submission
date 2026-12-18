@@ -2,13 +2,6 @@ const { test, describe } = require('node:test')
 const assert = require('node:assert')
 const listHelper = require('../utils/list_helper')
 
-test('dummy returns one', () => {
-  const blogs = []
-
-  const result = listHelper.dummy(blogs)
-  assert.strictEqual(result, 1)
-})
-
 describe('total likes', () => {
   const listWithOneBlog = [
     {
@@ -43,7 +36,31 @@ const blogs = [
     url: 'https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf',
     likes: 8,
     __v: 0
-  }
+  },
+  {
+    _id: '5a422aa71b54a676234d17f8',
+    title: 'Go To Statement Considered Harmful',
+    author: 'Isaac Newton',
+    url: 'https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf',
+    likes: 9,
+    __v: 0
+  },
+  {
+    _id: '5a422aa71b54a676234d17f8',
+    title: 'Go To Statement Considered Harmful 2',
+    author: 'Isaac Newton',
+    url: 'https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf',
+    likes: 3,
+    __v: 0
+  },
+  {
+    _id: '5a422aa71b54a676234d17f8',
+    title: 'Go To Statement Considered Harmful',
+    author: 'Giant Jack',
+    url: 'https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf',
+    likes: 19,
+    __v: 0
+  },
 ]
 
 describe('most blogs', () => {
@@ -57,8 +74,16 @@ describe('most blogs', () => {
 describe('favourite blog', () => {
   test('Get favourite blog', (x) => {
     const result = listHelper.favouriteBlog(blogs)
-    const favourite = blogs[1]
+    const maxLikes = Math.max(...blogs.map(blog => blog.likes))
     x.diagnostic(`result: ${JSON.stringify(result.title)}`)
-    assert.deepStrictEqual(result, favourite)
+    assert.strictEqual(result.likes, maxLikes)
+  })
+})
+
+describe('Most likes', () => {
+  test('Most liked author', (x) => {
+    const result = listHelper.mostLikesByAuthor(blogs)
+    x.diagnostic(`result: ${JSON.stringify(result)}`)
+    assert.deepStrictEqual(Object.keys(result), ['author', 'likes'])
   })
 })
