@@ -9,7 +9,7 @@ const helper = require('./test_helper')
 
 const api = supertest(app)
 
-describe('when there is initially one user in db', () => {
+describe('User creation check & errors', () => {
   beforeEach(async () => {
     await User.deleteMany({})
 
@@ -41,9 +41,8 @@ describe('when there is initially one user in db', () => {
     assert(usernames.includes(newUser.username))
   })
 
-  test('creation fails with proper statuscode and message if username already taken', async () => {
+  test('Message if username already taken && user not created', async () => {
     const usersAtStart = await helper.usersInDb()
-
     const newUser = {
       username: 'root',
       name: 'Superuser',
@@ -56,9 +55,64 @@ describe('when there is initially one user in db', () => {
       .expect(400)
       .expect('Content-Type', /application\/json/)
 
-    const usersAtEnd = await helper.usersInDb()
     assert(result.body.error.includes('expected `username` to be unique'))
 
+    const usersAtEnd = await helper.usersInDb()
+    assert.strictEqual(usersAtEnd.length, usersAtStart.length)
+  })
+
+  test('Username or password too short', async () => {
+    const usersAtStart = await helper.usersInDb()
+
+    const newUsershorts = [
+      {
+        username: 'ro',
+        password: 'shortusername',
+      },
+      {
+        username: 'shortpassword',
+        password: 'ro',
+      }
+    ]
+
+    for (const newUsershort of newUsershorts) {
+      const result = await api
+        .post('/api/users')
+        .send(newUsershort)
+        .expect(400)
+        .expect('Content-Type', /application\/json/)
+
+      assert.strictEqual(result.body.error, 'Both username and password must be at least 3 characters')
+    }
+
+    const usersAtEnd = await helper.usersInDb()
+    assert.strictEqual(usersAtEnd.length, usersAtStart.length)
+  })
+
+  test('Username or password not entered', async () => {
+    const usersAtStart = await helper.usersInDb()
+    const newNoPasswordUsers = [
+      {
+        username: 'nopassword',
+        password: '',
+      },
+      {
+        username: '',
+        password: 'nousername',
+      }
+    ]
+
+    for (const newNoPasswordUser of newNoPasswordUsers) {
+      const result = await api
+        .post('/api/users')
+        .send(newNoPasswordUser)
+        .expect(400)
+        .expect('Content-Type', /application\/json/)
+
+      assert.strictEqual(result.body.error,'Missing username and/or password')
+    }
+
+    const usersAtEnd = await helper.usersInDb()
     assert.strictEqual(usersAtEnd.length, usersAtStart.length)
   })
 

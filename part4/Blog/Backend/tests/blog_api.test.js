@@ -4,13 +4,27 @@ const mongoose = require('mongoose')
 const supertest = require('supertest')
 const app = require('../app')
 const Blog = require('../models/blog')
+const User = require('../models/user')
 const helper = require('./test_helper')
+const bcrypt = require('bcrypt')
 
 const api = supertest(app)
 
+let token
+
 beforeEach(async () => {
   await Blog.deleteMany({})
-  await Blog.insertMany(helper.initialBlogItems)
+  await User.deleteMany({})
+
+  const passwordHash = await bcrypt.hash('secret', 10)
+  const user = new User({ username: 'root', passwordHash })
+  await user.save()
+
+  const blogItems = helper.initialBlogItems.map(b => ({ ...b, user: user._id }))
+  await Blog.insertMany(blogItems)
+
+  const response = await api.post('/api/login').send({ username: 'root', password: 'secret'  })
+  token = response.body.token
 })
 
 test('correct amount of blog items are returned as json', async () => {
@@ -32,11 +46,13 @@ test('verify that the total number of blogs in the system is increased by one', 
     author: 'Rinze',
     url: 'https://example.com',
     likes: 12,
+    user: '6b2a994853297df56f1d1e97'
   }
 
   await api
     .post('/api/blogs')
     .send(newBlogItem)
+    .set({ Authorization: `Bearer ${token}` })
     .expect(201)
     .expect('Content-Type', /application\/json/)
 
@@ -50,11 +66,13 @@ test('Added blog item is missing likes, default to 0', async () => {
     title: 'async/await simplifies making async calls',
     author: 'Rinze',
     url: 'https://example.com',
+    user: '6b2a994853297df56f1d1e97'
   }
 
   await api
     .post('/api/blogs')
     .send(newBlogItem)
+    .set({ Authorization: `Bearer ${token}` })
     .expect(201)
 
   const blogsAtEnd = await helper.blogsInDb()
@@ -66,12 +84,14 @@ describe('verify that if the title or url properties are missing', () => {
     {
       title: 'Missing url',
       author: 'Rinze',
-      likes: 11
+      likes: 11,
+      user: '6b2a994853297df56f1d1e97'
     },
     {
       url: 'missing-title.com',
       author: 'Rinze',
-      likes: 14
+      likes: 14,
+      user: '6b2a994853297df56f1d1e97'
     },
   ]
 
@@ -79,6 +99,7 @@ describe('verify that if the title or url properties are missing', () => {
     await api
       .post('/api/blogs')
       .send(newBlogItems[0])
+      .set({ Authorization: `Bearer ${token}` })
       .expect(400)
   })
 
@@ -86,19 +107,21 @@ describe('verify that if the title or url properties are missing', () => {
     await api
       .post('/api/blogs')
       .send(newBlogItems[1])
+      .set({ Authorization: `Bearer ${token}` })
       .expect(400)
   })
 })
 
 test('verify that if blog item is deleted', async () => {
-  const response = helper.blogsInDb()
+  const blogsAtStart = await helper.blogsInDb()
   await api
-    .delete(`/api/blogs/${response.body[1].id}`)
+    .delete(`/api/blogs/${blogsAtStart[1].id}`)
+    .set({ Authorization: `Bearer ${token}` })
     .expect(204)
-  const newResponse = helper.blogsInDb()
+  const blogsAtEnd = await helper.blogsInDb()
 
-  assert.strictEqual(newResponse.body.length, (response.body.length - 1))
-  assert(!newResponse.body.map(b => b.id).includes(response.body[1].id))
+  assert.strictEqual(blogsAtEnd.length, (blogsAtStart.length - 1))
+  assert(!blogsAtEnd.map(b => b.id).includes(blogsAtStart[1].id))
 })
 
 
