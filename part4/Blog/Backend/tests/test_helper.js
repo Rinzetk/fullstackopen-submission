@@ -1,4 +1,5 @@
 const Blog = require('../models/blog')
+const User = require('../models/user')
 
 const initialBlogItems = [
   {
@@ -28,6 +29,14 @@ const blogsInDb = async () => {
   return blogItems.map(blogItem => blogItem.toJSON())
 }
 
+const usersInDb = async () => {
+  const users = await User.find({})
+  return users.map(u => u.toJSON())
+}
+
 module.exports = {
-  initialBlogItems, nonExistingId, blogsInDb
+  initialBlogItems,
+  nonExistingId,
+  blogsInDb,
+  usersInDb
 }
