@@ -90,6 +90,18 @@ describe('verify that if the title or url properties are missing', () => {
   })
 })
 
+test('verify that if blog item is deleted', async () => {
+  const response = helper.blogsInDb()
+  await api
+    .delete(`/api/blogs/${response.body[1].id}`)
+    .expect(204)
+  const newResponse = helper.blogsInDb()
+
+  assert.strictEqual(newResponse.body.length, (response.body.length - 1))
+  assert(!newResponse.body.map(b => b.id).includes(response.body[1].id))
+})
+
+
 after(async () => {
   await mongoose.connection.close()
 })
