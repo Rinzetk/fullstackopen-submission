@@ -11,7 +11,7 @@ blogsRouter.post('/', async (request, response) => {
     title: body.title,
     author: body.author,
     url: body.url,
-    likes: body.likes,
+    likes: body.likes || 0,
   })
   const saveBlogItem = await blogItem.save()
   return response.status(201).json(saveBlogItem)
