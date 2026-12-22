@@ -17,13 +17,13 @@ beforeEach(async () => {
   await User.deleteMany({})
 
   const passwordHash = await bcrypt.hash('secret', 10)
-  const user = new User({ username: 'root', passwordHash })
+  const user = new User({ username: 'userblog', passwordHash })
   await user.save()
 
   const blogItems = helper.initialBlogItems.map(b => ({ ...b, user: user._id }))
   await Blog.insertMany(blogItems)
 
-  const response = await api.post('/api/login').send({ username: 'root', password: 'secret'  })
+  const response = await api.post('/api/login').send({ username: 'userblog', password: 'secret'  })
   token = response.body.token
 })
 
@@ -35,7 +35,7 @@ test('correct amount of blog items are returned as json', async () => {
     .expect(res => assert.strictEqual(res.body.length, helper.initialBlogItems.length))
 })
 
-test('verifies that the unique identifier property of the blog posts is named id', async () => {
+test.only('verifies that the unique identifier property of the blog posts is named id', async () => {
   const response = await api.get('/api/blogs')
   assert.strictEqual(response.body[0]['id'] !== undefined, true)
 })
@@ -46,7 +46,6 @@ test('verify that the total number of blogs in the system is increased by one', 
     author: 'Rinze',
     url: 'https://example.com',
     likes: 12,
-    user: '6b2a994853297df56f1d1e97'
   }
 
   await api
@@ -61,12 +60,30 @@ test('verify that the total number of blogs in the system is increased by one', 
   assert(blogsAtEnd.map(b => b.title).includes(newBlogItem.title))
 })
 
+test('adding a blog without a token', async () => {
+  const newBlogItem = {
+    title: 'async/await simplifies making async calls',
+    author: 'Rinze',
+    url: 'https://example.com',
+    likes: 12,
+  }
+
+  await api
+    .post('/api/blogs')
+    .send(newBlogItem)
+    .expect(401)
+    .expect('Content-Type', /application\/json/)
+
+  const blogsAtEnd = await helper.blogsInDb()
+  assert.strictEqual(blogsAtEnd.length, helper.initialBlogItems.length)
+})
+
+
 test('Added blog item is missing likes, default to 0', async () => {
   const newBlogItem = {
     title: 'async/await simplifies making async calls',
     author: 'Rinze',
     url: 'https://example.com',
-    user: '6b2a994853297df56f1d1e97'
   }
 
   await api
@@ -85,13 +102,11 @@ describe('verify that if the title or url properties are missing', () => {
       title: 'Missing url',
       author: 'Rinze',
       likes: 11,
-      user: '6b2a994853297df56f1d1e97'
     },
     {
       url: 'missing-title.com',
       author: 'Rinze',
       likes: 14,
-      user: '6b2a994853297df56f1d1e97'
     },
   ]
 
@@ -123,7 +138,6 @@ test('verify that if blog item is deleted', async () => {
   assert.strictEqual(blogsAtEnd.length, (blogsAtStart.length - 1))
   assert(!blogsAtEnd.map(b => b.id).includes(blogsAtStart[1].id))
 })
-
 
 after(async () => {
   await mongoose.connection.close()

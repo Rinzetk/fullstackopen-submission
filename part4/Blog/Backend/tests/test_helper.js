@@ -7,14 +7,12 @@ const initialBlogItems = [
     author: 'Dani',
     url: 'https://example.com',
     likes: 10,
-    id: '6b2aa6f1fcc7e46b7d0b5dbd'
   },
   {
     title: 'My Full Stack Open Node tests',
     author: 'Rinze',
     url: 'https://example.com',
     likes: 12,
-    id: '6b2aa76c3ef1d5c468308058'
   },
 ]
 

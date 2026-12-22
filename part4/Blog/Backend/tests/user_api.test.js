@@ -14,7 +14,7 @@ describe('User creation check & errors', () => {
     await User.deleteMany({})
 
     const passwordHash = await bcrypt.hash('sekret', 10)
-    const user = new User({ username: 'root', passwordHash })
+    const user = new User({ username: 'userapi', passwordHash })
 
     await user.save()
   })
@@ -44,7 +44,7 @@ describe('User creation check & errors', () => {
   test('Message if username already taken && user not created', async () => {
     const usersAtStart = await helper.usersInDb()
     const newUser = {
-      username: 'root',
+      username: 'userapi',
       name: 'Superuser',
       password: 'salainen',
     }
