@@ -1,4 +1,4 @@
-const { test, after, beforeEach } = require('node:test')
+const { test, after, beforeEach, describe } = require('node:test')
 const assert = require('node:assert')
 const mongoose = require('mongoose')
 const supertest = require('supertest')
@@ -42,6 +42,7 @@ test('verify that the total number of blogs in the system is increased by one', 
 
   const blogsAtEnd = await helper.blogsInDb()
   assert.strictEqual(blogsAtEnd.length, helper.initialBlogItems.length + 1)
+  assert(blogsAtEnd.map(b => b.title).includes(newBlogItem.title))
 })
 
 test('Added blog item is missing likes, default to 0', async () => {
@@ -60,18 +61,34 @@ test('Added blog item is missing likes, default to 0', async () => {
   assert.strictEqual(blogsAtEnd[blogsAtEnd.length - 1].likes, 0)
 })
 
-test.only('verify that if the title or url properties are missing', async () => {
-  const newBlogItem = {
-    author: 'Rinze',
-    likes: 14
-  }
+describe('verify that if the title or url properties are missing', () => {
+  const newBlogItems = [
+    {
+      title: 'Missing url',
+      author: 'Rinze',
+      likes: 11
+    },
+    {
+      url: 'missing-title.com',
+      author: 'Rinze',
+      likes: 14
+    },
+  ]
 
-  await api
-    .post('/api/blogs')
-    .send(newBlogItem)
-    .expect(400)
+  test('verify that if the url is missing', async () => {
+    await api
+      .post('/api/blogs')
+      .send(newBlogItems[0])
+      .expect(400)
+  })
+
+  test('verify that if the title is missing', async () => {
+    await api
+      .post('/api/blogs')
+      .send(newBlogItems[1])
+      .expect(400)
+  })
 })
-
 
 after(async () => {
   await mongoose.connection.close()
