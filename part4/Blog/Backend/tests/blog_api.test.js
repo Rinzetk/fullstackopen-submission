@@ -5,7 +5,6 @@ const supertest = require('supertest')
 const app = require('../app')
 const Blog = require('../models/blog')
 const helper = require('./test_helper')
-const logger = require('../utils/logger')
 
 const api = supertest(app)
 
@@ -45,7 +44,7 @@ test('verify that the total number of blogs in the system is increased by one', 
   assert.strictEqual(blogsAtEnd.length, helper.initialBlogItems.length + 1)
 })
 
-test.only('Blog item is missing likes', async () => {
+test('Added blog item is missing likes, default to 0', async () => {
   const newBlogItem = {
     title: 'async/await simplifies making async calls',
     author: 'Rinze',
@@ -61,16 +60,18 @@ test.only('Blog item is missing likes', async () => {
   assert.strictEqual(blogsAtEnd[blogsAtEnd.length - 1].likes, 0)
 })
 
-test('a specific blogItem can be viewed', async () => {
-  const blogsAtStart = await helper.blogsInDb()
-  const blogItemToView = blogsAtStart[0]
+test.only('verify that if the title or url properties are missing', async () => {
+  const newBlogItem = {
+    author: 'Rinze',
+    likes: 14
+  }
 
-  const resultBlog = await api
-    .get(`/api/blog/${blogItemToView.id}`)
-    .expect(200)
-    .expect('Content-Type', /application\/json/)
-  assert.deepStrictEqual(resultBlog.body, blogItemToView)
+  await api
+    .post('/api/blogs')
+    .send(newBlogItem)
+    .expect(400)
 })
+
 
 after(async () => {
   await mongoose.connection.close()

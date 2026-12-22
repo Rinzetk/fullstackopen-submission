@@ -2,8 +2,8 @@ const mongoose = require('mongoose')
 
 const blogSchema = mongoose.Schema({
   title: { type: String, required: true },
-  author:{ type: String, required: true },
-  url:  String,
+  url:{ type: String, required: true },
+  author:  String,
   likes: Number,
 })
 
