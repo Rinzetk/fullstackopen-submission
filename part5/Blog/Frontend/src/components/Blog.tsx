@@ -1,9 +1,9 @@
 import type { Blog as BlogType } from '../types/blog'
 
 const Blog = ({ blog }: { blog: BlogType }) => (
-  <div>
+  <li>
     {blog.title} {blog.author}
-  </div>  
+  </li>  
 )
 
 export default Blog

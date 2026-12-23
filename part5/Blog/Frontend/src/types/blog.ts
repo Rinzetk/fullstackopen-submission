@@ -6,3 +6,5 @@ export type Blog = {
   likes: number
   user: object
 }
+
+export type NewBlog = Pick<Blog, 'title' | 'author' | 'url'>
