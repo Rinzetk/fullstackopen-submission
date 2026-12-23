@@ -1,6 +1,6 @@
 const app = require('./app') // the actual Express application
 
-const PORT = 3003
+const PORT = process.env.PORT
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
 })
